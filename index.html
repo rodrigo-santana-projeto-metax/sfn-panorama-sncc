@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letras Financeiras — SFN</title><style>:root{--bg:#f3f7f6;--panel:#fff;--panel-soft:#f6faf9;--panel-tint:#edf7f4;--line:#d7e7e4;--line-strong:#bddbd5;--text:#0b303b;--muted:#56717a;--muted-2:#789097;--teal:#008f7e;--teal-dark:#006b60;--mint:#53cdbb;--lime:#c8d400;--green:#80b918;--purple:#667bd8;--rose:#d85b73;--amber:#f0b840;--shadow:0 8px 24px rgba(11,48,59,.06);--r:13px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:13px;color:var(--text);background:linear-gradient(180deg,#f9fbfb,#f1f6f5);font-variant-numeric:tabular-nums;min-height:100vh}
+.wrap{max-width:1560px;margin:0 auto;padding:14px 16px 10px}
+header.hd{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);display:flex;align-items:center;gap:18px;padding:12px 20px;position:relative;overflow:hidden}
+header.hd:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal-dark),var(--teal),var(--lime))}
+.badge{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;letter-spacing:.5px;flex:none}
+.hd .tt{flex:1;min-width:0}
+.hd h1{margin:0;font-size:19px;font-weight:800;color:var(--teal-dark)}
+.hd .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.hd .sub b{color:var(--text)}
+.hd .ref{border-left:1px solid var(--line);padding-left:18px;text-align:right}
+.hd .ref small{display:block;font-size:10px;letter-spacing:.8px;color:var(--muted-2);font-weight:700}
+.hd .ref span{font-size:18px;font-weight:900;color:var(--teal-dark)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0;background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 14px}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
+.filters select{max-width:380px;font:inherit;font-size:13px;color:var(--text);padding:6px 8px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;min-width:150px}
+.ms{position:relative}
+.ms>button{font:inherit;font-size:13px;padding:6px 26px 6px 8px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--text);min-width:210px;text-align:left;cursor:pointer;position:relative}
+.ms>button:after{content:"▾";position:absolute;right:9px;top:6px;color:var(--muted)}
+.ms .pn{display:none;position:absolute;z-index:30;top:calc(100% + 4px);left:0;background:#fff;border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 12px 30px rgba(11,48,59,.15);padding:6px;max-height:320px;overflow:auto;min-width:280px}
+.ms.open .pn{display:block}
+.ms .pn label{flex-direction:row;align-items:center;gap:7px;text-transform:none;font-size:12.5px;font-weight:500;color:var(--text);padding:4px 6px;border-radius:6px;cursor:pointer;letter-spacing:0}
+.ms .pn label:hover{background:var(--panel-tint)}
+.ms .pn .all{border-bottom:1px solid var(--line);margin-bottom:4px;font-weight:700}
+.banner{flex:1;min-width:220px;align-self:center;padding:7px 12px;border-radius:8px;background:var(--panel-soft);border:1px solid var(--line);color:var(--muted);font-size:12px}
+.banner.sel{background:#fbfde6;border-color:var(--lime);color:var(--text)}
+.btn{font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 12px 10px 14px;display:flex;gap:10px;align-items:center;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--teal))}
+.kpi .ic{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#e3f6f2,#c7ece5);display:grid;place-items:center;color:var(--teal-dark);flex:none}
+.kpi .ic svg{width:24px;height:24px}
+.kpi .lb{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.kpi .vl{font-size:25px;font-weight:900;color:var(--teal-dark);line-height:1.15;white-space:nowrap}
+.kpi .nt{font-size:11px;color:var(--muted-2);margin-top:1px}
+.up{color:#2f8a2f;font-weight:700}.dn{color:#c2334f;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr .92fr 1.25fr;gap:12px;align-items:start}
+.grid.g2{grid-template-columns:1.25fr 1fr}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.card .ch{display:flex;align-items:center;gap:10px;padding-bottom:8px;margin-bottom:8px;position:relative}
+.card .ch:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,var(--teal),rgba(0,143,126,0))}
+.card .ch .ci{width:30px;height:30px;border-radius:50%;background:var(--panel-tint);color:var(--teal-dark);display:grid;place-items:center;flex:none}
+.card .ch .ci svg{width:16px;height:16px}
+.card .ch h2{margin:0;font-size:13.5px;font-weight:800;flex:1}
+.card .ch .n{font-size:10px;font-weight:700;color:var(--muted-2);letter-spacing:.5px;text-transform:uppercase}
+.card .desc{font-size:11.5px;color:var(--muted);margin:-2px 0 6px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font-size:10.5px;fill:var(--muted)}
+.chart .grid line{stroke:#e8f0ee}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0 2px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.legend span.off{opacity:.35}
+.legend span{cursor:pointer;user-select:none}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#0b303b;color:#fff;font-size:12px;border-radius:8px;padding:7px 9px;box-shadow:0 8px 20px rgba(0,0,0,.2);display:none;max-width:320px}
+.tip b{display:block;margin-bottom:3px;color:var(--lime)}
+.tip .r{display:flex;gap:8px;justify-content:space-between}
+.tip .r i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th{position:sticky;top:0;background:#fff;text-align:right;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;padding:5px 6px;border-bottom:1px solid var(--line-strong);cursor:pointer;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:4px 5px;border-bottom:1px solid #eef4f2;text-align:right;white-space:nowrap}
+table.t td.l{text-align:left;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+table.t tr:hover td{background:var(--panel-tint)}
+table.t tr.tot td{font-weight:800;background:#fbfde6}
+.tw{max-height:390px;overflow:auto}
+.bars .row{display:grid;grid-template-columns:150px 1fr 92px;gap:8px;align-items:center;padding:3px 0;font-size:12px}
+.bars .row .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .row .bt{height:10px;background:#eef4f2;border-radius:5px;overflow:hidden}
+.bars .row .bt div{height:100%;border-radius:0 4px 4px 0}
+.bars .row .bv{text-align:right;font-weight:700}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:#fff;margin:6px 0}
+.stack div{height:100%}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mc{background:var(--panel-soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;position:relative;overflow:hidden}
+.mc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--teal);opacity:.5}
+.mc .l{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.mc .v{font-size:16px;font-weight:900;color:var(--teal-dark);margin-top:2px}
+.mc .s{font-size:10.5px;color:var(--muted-2)}
+footer{margin-top:12px;color:var(--muted-2);font-size:11px;line-height:1.5;background:var(--panel);border-radius:var(--r);padding:10px 14px}
+footer b{color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:12px;border:0;background:#fff;padding:6px 10px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--teal);color:#fff;font-weight:700}
+@media (max-width:1300px){.grid,.grid.g2{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.grid,.grid.g2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.hd .ref{display:none}.mini{grid-template-columns:1fr 1fr}}
+@page{size:A4 landscape;margin:4mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff}.tw{max-height:330px!important}.wrap{width:1500px;max-width:none;padding:0;zoom:.58}.filters .btn,.ms .pn,.card .desc{display:none!important}.card,.kpi,header.hd,footer,.filters{box-shadow:none;border:1px solid var(--line)}.tw{overflow:hidden}.grid{grid-template-columns:1fr .92fr 1.25fr!important}.grid.g2{grid-template-columns:1.25fr 1fr!important}.kpis{grid-template-columns:repeat(6,1fr)!important}.card,.kpi{break-inside:avoid}}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tabs button{font:inherit;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+.grid.g3{grid-template-columns:1fr 1fr 1fr}
+.grid.g2e{grid-template-columns:1fr 1fr}
+.hl{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55}
+.hl li{margin-bottom:4px}
+.hl b{color:var(--teal-dark)}
+.note{font-size:11px;color:var(--muted-2);margin-top:6px}
+@media (max-width:1300px){.grid.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.grid.g3,.grid.g2e{grid-template-columns:1fr}}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}.kpi .ic{width:40px;height:40px}.kpi .vl{font-size:22px}}
+</style></head>
+<body><div class="wrap">
+<header class="hd"><div class="badge">LF</div><div class="tt"><h1>Letras Financeiras — SFN</h1><div class="sub">Fonte: <b>BCB / SGS (meios de pagamento – M2)</b> e <b>B3</b> · 2018 a 2026 | <span id="subsel"></span></div></div>
+<div class="ref"><small>DADOS DE REFERÊNCIA</small><span id="refdt"></span></div></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="filters" id="filters"></div>
+<div class="kpis" id="kpis"></div>
+<div id="body"></div>
+<footer id="foot"></footer>
+</div>
+<script>/* ===== Núcleo comum dos painéis BCB (sem dependências externas, exceto xlsx-js-style embutido) ===== */
+const PAL=["#008f7e","#ef8d3b","#667bd8","#80b918","#d85b73","#c9a000","#2b8fd6","#8a989d"];
+const $=s=>document.querySelector(s);
+const NBSP=' ';
+const nf=(v,d=0)=>v==null||isNaN(v)?"—":Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtInt=v=>nf(v,0);
+const fmtDec=(v,d=1)=>nf(v,d);
+const fmtPct=(v,d=1)=>v==null||isNaN(v)?"—":nf(v,d)+"%";
+/* valores de entrada em R$ milhões */
+const fmtMi=v=>{if(v==null||isNaN(v))return"—";const a=Math.abs(v),sg=v<0?"−":"";if(a>=1e6)return sg+"R$"+NBSP+nf(a/1e6,2)+" tri";if(a>=1e3)return sg+"R$"+NBSP+nf(a/1e3,1)+" bi";return sg+"R$"+NBSP+nf(a,0)+" mi"};
+const fmtAx=v=>{const a=Math.abs(v),sg=v<0?"−":"";if(a>=1e6)return sg+nf(a/1e6,a%1e6?1:0)+" tri";if(a>=1e3)return sg+nf(a/1e3,0)+" bi";return sg+nf(a,0)+(a?" mi":"")};
+const fmtVar=(v,d=1)=>v==null||!isFinite(v)?"—":(v>=0?'<span class="up">▲ +':'<span class="dn">▼ ')+nf(Math.abs(v),d)+"%</span>";
+const fmtPP=(v,d=1)=>v==null||!isFinite(v)?"—":(v>=0?'<span class="up">▲ +':'<span class="dn">▼ −')+nf(Math.abs(v),d)+" p.p.</span>";
+const varPct=(a,b)=>a==null||b==null||!b?null:(a/b-1)*100;
+const div=(a,b)=>a==null||b==null||!b?null:a/b*100;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ICON={
+ bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 21h20M12 3l9 5H3z"/></svg>',
+ coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+ pie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5c2 .4 3.5 2 4 4.5"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+ pct:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'
+};
+function card(id,icon,title,n,desc){return `<section class="card" id="${id}"><div class="ch"><div class="ci">${ICON[icon]||ICON.chart}</div><h2>${title}</h2><span class="n">${n||""}</span></div>${desc?`<div class="desc">${desc}</div>`:""}<div class="cb"></div></section>`}
+function kpiHTML(k){return `<div class="kpi" style="--c:${k.c||'var(--teal)'}"><div class="ic">${ICON[k.icon]||ICON.chart}</div><div><div class="lb">${k.l}</div><div class="vl">${k.v}</div><div class="nt">${k.n||""}</div></div></div>`}
+function renderKPIs(el,ks){el.innerHTML=ks.map(kpiHTML).join("")}
+
+/* ---------- tooltip ---------- */
+const TIP=document.createElement("div");TIP.className="tip";document.addEventListener("DOMContentLoaded",()=>document.body.appendChild(TIP));
+function showTip(e,html){TIP.innerHTML=html;TIP.style.display="block";const w=TIP.offsetWidth,h=TIP.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;TIP.style.left=x+"px";TIP.style.top=y+"px"}
+function hideTip(){TIP.style.display="none"}
+
+/* ---------- escala "bonita" ---------- */
+function niceTicks(min,max,n=5){if(min===max){max=min+1}const span=max-min;const step0=span/n;const mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0);const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step;const t=[];for(let v=lo;v<=hi+step/2;v+=step)t.push(+v.toFixed(10));return t}
+
+/* ---------- gráfico de linhas (1 eixo) ---------- */
+function lineChart(el,{x,series,fmt=fmtDec,afmt,h=230,zero=false,legend=true,band}){
+ afmt=afmt||(fmt===fmtMi?fmtAx:fmt);
+ const hidden=el._hidden||(el._hidden=new Set());
+ const W=Math.max(320,el.clientWidth||520),H=h,m={l:58,r:14,t:10,b:26};
+ const vis=series.filter(s=>!hidden.has(s.name));
+ let vals=vis.flatMap(s=>s.values).filter(v=>v!=null&&isFinite(v));
+ if(band)band.forEach(b=>{if(b)vals.push(b[0],b[1])});
+ if(!vals.length)vals=[0,1];
+ let mn=Math.min(...vals),mx=Math.max(...vals);if(zero)mn=Math.min(0,mn);
+ const tk=niceTicks(mn,mx,4);mn=tk[0];mx=tk[tk.length-1];
+ const X=i=>m.l+(x.length<2?0.5:i/(x.length-1))*(W-m.l-m.r),Y=v=>m.t+(1-(v-mn)/(mx-mn||1))*(H-m.t-m.b);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img"><g class="grid">`;
+ tk.forEach(t=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${m.l-6}" y="${Y(t)+3.5}" text-anchor="end">${afmt(t)}</text>`});
+ s+=`</g>`;
+ const every=Math.ceil(x.length/Math.max(2,Math.floor((W-m.l-m.r)/62)));
+ const ppx=(W-m.l-m.r)/Math.max(1,x.length-1);x.forEach((lb,i)=>{const L=i===x.length-1&&x.length>1;if(L||(i%every===0&&(x.length-1-i)*ppx>=78))s+=`<text class="ax" x="${X(i)}" y="${H-8}" text-anchor="${L?"end":"middle"}">${esc(lb)}</text>`});
+ if(band){let p="";band.forEach((b,i)=>{if(b)p+=(p?"L":"M")+X(i)+","+Y(b[1])});for(let i=band.length-1;i>=0;i--){const b=band[i];if(b)p+="L"+X(i)+","+Y(b[0])}if(p)s+=`<path d="${p}Z" fill="${series[0].color}" opacity=".12"/>`}
+ vis.forEach(se=>{let d="",pen=false;se.values.forEach((v,i)=>{if(v==null||!isFinite(v)){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
+  s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.w||2}" ${se.dash?`stroke-dasharray="${se.dash}"`:""} stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(x.length<=16)se.values.forEach((v,i)=>{if(v!=null&&isFinite(v))s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${se.color}" stroke="#fff" stroke-width="1.5"/>`})});
+ s+=`<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="#9fb6b2" stroke-dasharray="3 3" style="display:none"/><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" class="hit"/></svg>`;
+ el.innerHTML=(legend&&series.length>1?`<div class="legend">${series.map(se=>`<span data-n="${esc(se.name)}" class="${hidden.has(se.name)?'off':''}"><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join("")}</div>`:"")+s;
+ const svg=el.querySelector("svg"),xh=svg.querySelector(".xh");
+ svg.querySelector(".hit").addEventListener("mousemove",e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)*W/r.width;let i=Math.round((px-m.l)/((W-m.l-m.r)/Math.max(1,x.length-1)));i=Math.max(0,Math.min(x.length-1,i));xh.setAttribute("x1",X(i));xh.setAttribute("x2",X(i));xh.style.display="";
+  const rows=vis.map(se=>({n:se.name,c:se.color,v:se.values[i]})).sort((a,b)=>(b.v??-1e18)-(a.v??-1e18));
+  showTip(e,`<b>${esc(x[i])}</b>`+rows.map(r=>`<div class="r"><span><i style="background:${r.c}"></i>${esc(r.n)}</span><span>${fmt(r.v)}</span></div>`).join("")+(band&&band[i]?`<div class="r"><span>Faixa P25–P75</span><span>${fmt(band[i][0])} – ${fmt(band[i][1])}</span></div>`:""))});
+ svg.querySelector(".hit").addEventListener("mouseleave",()=>{xh.style.display="none";hideTip()});
+ el.querySelectorAll(".legend span").forEach(sp=>sp.onclick=()=>{const n=sp.dataset.n;hidden.has(n)?hidden.delete(n):hidden.add(n);lineChart(el,{x,series,fmt,afmt,h,zero,legend,band})});
+}
+
+/* ---------- barras verticais agrupadas por período ---------- */
+function columnChart(el,{x,series,fmt=fmtInt,afmt,h=220}){
+ afmt=afmt||(fmt===fmtMi?fmtAx:fmt);
+ const W=Math.max(320,el.clientWidth||520),H=h,m={l:48,r:10,t:10,b:26};
+ const vals=series.flatMap(s=>s.values).filter(v=>v!=null);const tk=niceTicks(0,Math.max(fmt===fmtInt?4:1,...vals),4);const mx=tk[tk.length-1];
+ const gw=(W-m.l-m.r)/x.length,bw=Math.max(3,Math.min(18,(gw-6)/series.length-2));
+ const Y=v=>m.t+(1-v/mx)*(H-m.t-m.b);
+ let s=`<svg viewBox="0 0 ${W} ${H}"><g class="grid">`;tk.forEach(t=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${m.l-6}" y="${Y(t)+3.5}" text-anchor="end">${afmt(t)}</text>`});s+="</g>";
+ const every=Math.ceil(x.length/Math.max(2,Math.floor((W-m.l-m.r)/56)));
+ x.forEach((lb,i)=>{const gx=m.l+i*gw+(gw-series.length*(bw+2))/2;series.forEach((se,j)=>{const v=se.values[i]||0;const y=Y(v),hh=H-m.b-y;if(hh>0)s+=`<path d="M${gx+j*(bw+2)},${H-m.b}V${y+Math.min(3,hh)}q0,-3 3,-3h${bw-6}q3,0 3,3V${H-m.b}Z" fill="${se.color}" data-i="${i}" data-j="${j}"/>`});if(i%every===0)s+=`<text class="ax" x="${m.l+i*gw+gw/2}" y="${H-8}" text-anchor="middle">${esc(lb)}</text>`});
+ s+=`</svg>`;
+ el.innerHTML=(series.length>1?`<div class="legend">${series.map(se=>`<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join("")}</div>`:"")+s;
+ el.querySelectorAll("path[data-i]").forEach(p=>{p.addEventListener("mousemove",e=>{const i=+p.dataset.i;showTip(e,`<b>${esc(x[i])}</b>`+series.map(se=>`<div class="r"><span><i style="background:${se.color}"></i>${esc(se.name)}</span><span>${fmt(se.values[i])}</span></div>`).join(""))});p.addEventListener("mouseleave",hideTip)});
+}
+
+/* ---------- barras horizontais (ranking/composição) ---------- */
+function hbars(el,rows,{fmt=fmtInt,color=PAL[0],sub}={}){const mx=Math.max(...rows.map(r=>Math.abs(r.v||0)),1);
+ el.innerHTML=`<div class="bars">`+rows.map(r=>`<div class="row" title="${esc(r.l)}"><div class="bl">${esc(r.l)}</div><div class="bt"><div style="width:${Math.max(0,(r.v||0)/mx*100)}%;background:${r.c||color}"></div></div><div class="bv">${fmt(r.v)}${sub?`<div style="font-weight:500;font-size:10.5px;color:var(--muted-2)">${sub(r)}</div>`:""}</div></div>`).join("")+`</div>`}
+
+/* ---------- barra de composição 100% ---------- */
+function stack100(el,parts,{fmt=fmtMi}={}){const tot=parts.reduce((a,p)=>a+Math.max(0,p.v||0),0)||1;
+ el.innerHTML=`<div class="stack">`+parts.map((p,i)=>`<div style="width:${Math.max(0,p.v||0)/tot*100}%;background:${p.c||PAL[i%PAL.length]}" title="${esc(p.l)}: ${fmt(p.v)} (${nf((p.v||0)/tot*100,1)}%)"></div>`).join("")+`</div><div class="legend">`+parts.map((p,i)=>`<span><i style="background:${p.c||PAL[i%PAL.length]};height:8px;width:8px;border-radius:50%"></i>${esc(p.l)} <b style="color:var(--text)">${nf((p.v||0)/tot*100,1)}%</b></span>`).join("")+`</div>`}
+
+/* ---------- tabela ordenável ---------- */
+function table(el,{cols,rows,total,sortIdx,desc=true}){
+ el._st=el._st||{i:sortIdx??null,d:desc};const st=el._st;
+ let rs=[...rows];if(st.i!=null){const c=cols[st.i];rs.sort((a,b)=>{const va=c.sv?c.sv(a):c.v(a),vb=c.sv?c.sv(b):c.v(b);if(va==null)return 1;if(vb==null)return -1;return (typeof va==="string"?va.localeCompare(vb,"pt-BR"):va-vb)*(st.d?-1:1)})}
+ el.innerHTML=`<div class="tw"><table class="t"><thead><tr>${cols.map((c,i)=>`<th data-i="${i}">${c.h}${st.i===i?(st.d?" ▾":" ▴"):""}</th>`).join("")}</tr></thead><tbody>`+
+ rs.map(r=>`<tr>${cols.map((c,i)=>`<td class="${i===0||c.l?'l':''}" ${i===0?`title="${esc(c.v(r))}"`:""}>${c.f?c.f(c.v(r),r):esc(c.v(r))}</td>`).join("")}</tr>`).join("")+
+ (total?`<tr class="tot">${cols.map((c,i)=>`<td class="${i===0?'l':''}">${c.f?c.f(c.v(total),total):esc(c.v(total))}</td>`).join("")}</tr>`:"")+`</tbody></table></div>`;
+ el.querySelectorAll("th").forEach(th=>th.onclick=()=>{const i=+th.dataset.i;if(st.i===i)st.d=!st.d;else{st.i=i;st.d=true}table(el,{cols,rows,total})});
+}
+
+/* ---------- multi-select com checkboxes ---------- */
+function multiSelect(el,{items,label,onChange,search}){
+ el.className="ms";el.innerHTML=`<button type="button"></button><div class="pn">${search?`<input type="search" class="msq" placeholder="Buscar..." style="width:100%;font:inherit;font-size:12px;padding:5px 7px;border:1px solid var(--line-strong);border-radius:6px;margin-bottom:4px">`:""}<label class="all"><input type="checkbox" data-all> Selecionar todas</label>${items.map(it=>`<label data-t="${esc((it.l+" "+(it.s||"")).toUpperCase())}"><input type="checkbox" value="${esc(it.v)}"> ${esc(it.l)}</label>`).join("")}</div>`;
+ const q=el.querySelector(".msq");if(q)q.oninput=()=>{const t=q.value.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");el.querySelectorAll(".pn label[data-t]").forEach(l=>l.style.display=l.dataset.t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(t)?"":"none")};
+ const btn=el.querySelector("button"),boxes=[...el.querySelectorAll("input[value]")],all=el.querySelector("[data-all]");
+ const sel=()=>boxes.filter(b=>b.checked).map(b=>b.value);
+ const upd=()=>{const s=sel();btn.textContent=s.length===0?label:s.length===1?items.find(i=>i.v===s[0]).l:s.length+" selecionados";all.checked=s.length===boxes.length;onChange(s)};
+ btn.onclick=e=>{e.stopPropagation();el.classList.toggle("open")};el.querySelector(".pn").onclick=e=>e.stopPropagation();
+ document.addEventListener("click",()=>el.classList.remove("open"));
+ boxes.forEach(b=>b.onchange=upd);all.onchange=()=>{boxes.forEach(b=>{if(b.parentElement.style.display!=="none")b.checked=all.checked});upd()};
+ btn.textContent=label;el.set=v=>{boxes.forEach(b=>b.checked=v.includes(b.value));upd()};el.get=sel;
+}
+
+/* ---------- exportação Excel (xlsx-js-style) ---------- */
+function exportXLSX({titulo,params,cols,rows,arquivo,totalRow}){
+ if(typeof XLSX==="undefined"){alert("Biblioteca de exportação indisponível.");return}
+ const aoa=[[titulo],[]];params.forEach(p=>aoa.push([p[0],p[1]]));aoa.push([]);const hr=aoa.length;aoa.push(cols.map(c=>c.h));
+ rows.forEach(r=>aoa.push(cols.map(c=>c.x?c.x(r):c.v(r))));if(totalRow)aoa.push(cols.map(c=>c.x?c.x(totalRow):c.v(totalRow)));
+ const ws=XLSX.utils.aoa_to_sheet(aoa);const n=cols.length;ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:n-1}}];ws["!cols"]=cols.map((c,i)=>({wch:i===0?42:Math.max(12,c.h.length+2)}));
+ const F={name:"Segoe UI",sz:9};const B={top:{style:"thin",color:{rgb:"D7E7E4"}},bottom:{style:"thin",color:{rgb:"D7E7E4"}}};
+ const set=(r,c,s)=>{const a=XLSX.utils.encode_cell({r,c});if(!ws[a])ws[a]={t:"s",v:""};ws[a].s=s};
+ for(let c=0;c<n;c++)set(0,c,{font:{name:"Segoe UI",sz:13,bold:true,color:{rgb:"C9D200"}},fill:{fgColor:{rgb:"003641"}}});
+ params.forEach((p,i)=>{for(let c=0;c<2;c++)set(2+i,c,{font:{...F,bold:c===0},fill:{fgColor:{rgb:"E8F5F4"}}})});
+ for(let c=0;c<n;c++)set(hr,c,{font:{...F,bold:true,color:{rgb:"FFFFFF"}},fill:{fgColor:{rgb:"003641"}},alignment:{horizontal:"center",wrapText:true}});
+ rows.forEach((r,i)=>{for(let c=0;c<n;c++){const a=XLSX.utils.encode_cell({r:hr+1+i,c});if(!ws[a])continue;ws[a].s={font:F,fill:{fgColor:{rgb:i%2?"F0FAF9":"FFFFFF"}},border:B,numFmt:cols[c].z||undefined}}});
+ if(totalRow){const rr=hr+1+rows.length;for(let c=0;c<n;c++){const a=XLSX.utils.encode_cell({r:rr,c});if(!ws[a])continue;ws[a].s={font:{...F,bold:true},fill:{fgColor:{rgb:"FFFDE6"}},border:{top:{style:"thin",color:{rgb:"C9D200"}},bottom:{style:"thin",color:{rgb:"C9D200"}}},numFmt:cols[c].z||undefined}}}
+ ws["!freeze"]={xSplit:0,ySplit:hr+1};ws["!views"]=[{state:"frozen",ySplit:hr+1}];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Indicadores");
+ XLSX.writeFile(wb,arquivo.replace(/[^\w\-.À-ú ]/g,"_")+"_"+new Date().toISOString().slice(0,10)+".xlsx");
+}
+let _rsz;window.addEventListener("resize",()=>{clearTimeout(_rsz);_rsz=setTimeout(()=>window.render&&window.render(),150)});
+window.addEventListener("beforeprint",()=>window.render&&window.render());
+</script>
+<script>
+/*__DADOS_INICIO__*/const DADOS = {"meses":["2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"LF":[285.114,292.047,307.098,300.435,305.885,309.275,306.44,305.219,312.942,302.337,296.426,297.389,299.484,304.442,314.281,322.968,326.262,327.637,325.204,333.179,332.502,343.522,344.571,350.793,349.822,340.762,324.043,306.7,294.293,283.128,276.277,267.781,264.726,262.059,254.216,251.338,251.178,246.363,247.27,248.459,249.19,253.219,263.585,269.963,276.706,283.073,283.191,286.318,298.462,309.328,334.679,350.422,364.65,378.608,384.421,399.775,410.052,409.107,424.411,427.126,432.133,434.914,434.947,433.616,433.912,434.009,438.221,450.796,451.253,455.719,463.85,468.787,477.128,479.757,493.923,495.819,500.523,506.576,512.119,516.904,522.291,531.527,553.097,570.471,567.932,586.186,587.83,596.162,612.568,622.866,637.308,650.776,664.26,673.582,673.828,677.32,688.219,697.643,703.066,706.834,715.058,721.711,733.306,746.542,759.547,761.524],"DP":[828.232,836.172,866.056,870.438,890.11,924.627,922.214,941.393,963.105,976.012,976.943,1011.794,982.297,980.273,999.032,998.615,1014.982,1026.993,1038.106,1045.593,1066.916,1072.994,1086.685,1115.229,1104.047,1123.221,1265.22,1393.326,1478.13,1532.552,1584.763,1603.838,1658.125,1697.507,1714.656,1739.246,1696.156,1706.886,1755.456,1745.8,1756.928,1807.678,1822.706,1854.902,1891.382,1867.013,1864.737,1927.158,1847.728,1876.971,1934.157,1959.695,2014.371,2066.863,2107.808,2168.688,2211.872,2212.801,2256.722,2320.922,2290.884,2322.716,2421.62,2425.059,2490.491,2547.583,2574.908,2647.856,2695.14,2729.859,2749.979,2809.157,2766.517,2796.711,2875.959,2902.55,2953.421,3050.724,3095.905,3128.961,3127.058,3168.602,3194.04,3273.383,3198.697,3258.326,3296.568,3322.095,3377.243,3401.301,3450.864,3484.244,3548.75,3589.484,3610.614,3698.724,3641.098,3665.001,3744.991,3789.838,3877.545,3964.202,3986.941,4030.841,4085.338,4121.379],"LC":[331.964,328.335,324.407,318.456,316.781,317.66,318.528,318.528,317.404,313.171,309.009,305.331,306.577,306.869,308.783,310.931,313.737,311.993,310.595,308.704,308.622,305.02,300.549,295.752,293.001,290.323,290.538,293.489,294.712,292.072,288.63,284.832,281.593,280.996,279.738,276.139,273.747,271.261,268.033,269.006,267.521,269.833,274.276,281.633,291.753,302.116,313.118,332.424,350.988,366.832,389.686,405.908,426.957,446.391,468.51,493.353,512.672,530.336,550.681,571.845,598.635,622.108,651.95,673.961,700.078,720.919,734.475,748.228,764.429,781.863,798.711,819.867,849.932,840.363,834.916,827.497,831.481,834.746,841.509,850.997,860.755,877.304,892.23,904.223,950.229,966.593,990.222,1011.931,1033.301,1058.699,1079.063,1095.797,1100.205,1108.692,1114.369,1124.578,1128.338,1133.722,1136.966,1135.908,1135.863,1133.681,1136.807,1148.64,1154.652,1153.47],"OT":[21.334,21.759,22.439,23.004,24.11,24.478,24.609,23.847,24.421,24.897,25.503,25.666,29.122,29.961,31.079,32.88,32.837,34.756,35.248,36.553,37.595,38.462,39.3,40.749,41.299,40.799,41.24,42.6,43.293,44.421,44.865,45.203,46.784,47.881,48.8,50.483,51.54,52.093,54.343,56.566,57.91,59.349,61.266,65.158,68.912,73.046,78.174,83.336,86.352,90.276,96.442,101.347,105.99,110.694,115.08,119.458,123.911,128.778,133.385,138.237,141.751,144.401,148.244,152.569,156.102,160.469,162.969,165.491,167.602,169.969,172.934,176.119,178.491,179.485,180.149,181.735,184.252,186.796,188.562,189.92,192.23,194.16,195.511,197.006,197.345,198.4,200.992,203.192,200.574,201.337,199.718,198.032,198.735,198.598,199.174,198.896,199.587,199.687,201.296,203.323,205.193,208.609,208.594,202.404,203.325,204.165],"M2":[2540.195,2555.765,2610.244,2610.32,2639.056,2687.682,2687.706,2722.688,2768.55,2758.971,2767.462,2851.296,2782.891,2789.369,2826.921,2837.568,2858.261,2882.285,2887.363,2910.894,2954.813,2966.16,3006.693,3099.422,3032.056,3043.036,3209.502,3392.854,3538.699,3633.596,3718.433,3757.567,3842.697,3892.842,3922.091,3998.221,3886.076,3883.411,3935.394,3941.404,3959.087,4061.317,4111.579,4150.516,4195.671,4177.585,4187.268,4320.167,4206.295,4270.965,4370.943,4437.057,4528.402,4627.983,4689.343,4778.941,4860.082,4865.559,4960.886,5105.452,5034.002,5094.021,5227.112,5256.116,5332.969,5433.487,5480.967,5581.02,5643.662,5689.464,5758.584,5904.636,5841.201,5867.783,5969.478,6010.176,6101.542,6241.082,6298.32,6361.259,6372.576,6418.306,6498.143,6658.393,6544.05,6651.269,6708.973,6777.977,6872.179,6946.524,7016.392,7081.984,7160.699,7193.941,7240.094,7393.639,7290.499,7335.073,7424.619,7494.978,7606.418,7720.485,7737.573,7804.839,7876.588,7910.949],"gerado":"05/12/2026"};/*__DADOS_FIM__*/
+</script>
+<script>/* Painel 11 — Letras Financeiras (SFN) */
+/* ---------- gerador .xlsx mínimo (sem dependências) ---------- */
+const XW=(()=>{
+ const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+ const enc=s=>new TextEncoder().encode(s);
+ function zip(files){const parts=[],cent=[];let off=0;
+  files.forEach(f=>{const nm=enc(f.n),d=enc(f.d),c=CRC(d);
+   const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+   parts.push(new Uint8Array(h.buffer),nm,d);
+   const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+   cent.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+d.length});
+  const cs=cent.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cent,new Uint8Array(e.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+ const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const col=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+ /* estilos: 0 normal · 1 título · 2 cabeçalho · 3 rótulo de parâmetro · 4 número 0,0 · 5 número 0,00 · 6 inteiro */
+ const STY=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.0"/><numFmt numFmtId="165" formatCode="#,##0.00"/></numFmts><fonts count="4"><font><sz val="10"/><name val="Segoe UI"/></font><font><b/><sz val="13"/><color rgb="FFC9D200"/><name val="Segoe UI"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Segoe UI"/></font><font><b/><sz val="10"/><name val="Segoe UI"/></font></fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF003641"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF006B60"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8F5F4"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="7"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf fontId="2" fillId="3" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf fontId="3" fillId="4" applyFont="1" applyFill="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf numFmtId="165" applyNumberFormat="1"/><xf numFmtId="3" applyNumberFormat="1"/></cellXfs></styleSheet>`;
+ /* sheets: [{nome, linhas:[[{v,s}|valor]], larguras:[], congelar:n, mesclar:["A1:J1"]}] */
+ function book(sheets){
+  const sx=sheets.map((sh,si)=>{let rows="";sh.linhas.forEach((ln,r)=>{let cs="";ln.forEach((c,ci)=>{if(c==null||c==="")return;const o=typeof c==="object"?c:{v:c};if(o.v==null||o.v===""&&!o.s)return;const ref=col(ci)+(r+1),st=o.s?` s="${o.s}"`:"";
+    cs+=typeof o.v==="number"&&isFinite(o.v)?`<c r="${ref}"${st}><v>${o.v}</v></c>`:`<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${x(o.v??"")}</t></is></c>`});rows+=`<row r="${r+1}"${sh.altura&&sh.altura[r]?` ht="${sh.altura[r]}" customHeight="1"`:""}>${cs}</row>`});
+   const fr=sh.congelar?`<sheetViews><sheetView workbookViewId="0"><pane ySplit="${sh.congelar}" topLeftCell="A${sh.congelar+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`:"";
+   const cw=sh.larguras?`<cols>${sh.larguras.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols>`:"";
+   const mg=sh.mesclar&&sh.mesclar.length?`<mergeCells count="${sh.mesclar.length}">${sh.mesclar.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:"";
+   return {n:`xl/worksheets/sheet${si+1}.xml`,d:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${fr}${cw}<sheetData>${rows}</sheetData>${mg}</worksheet>`}});
+  const files=[
+   {n:"[Content_Types].xml",d:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`},
+   {n:"_rels/.rels",d:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+   {n:"xl/workbook.xml",d:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${x(s.nome.slice(0,31))}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`},
+   {n:"xl/_rels/workbook.xml.rels",d:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+   {n:"xl/styles.xml",d:STY},...sx];
+  return zip(files)}
+ function baixar(blob,nome){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+ return {book,baixar};
+})();
+
+const M=DADOS.meses,LAST=M.length-1;
+const SER={LF:DADOS.LF,DP:DADOS.DP,LC:DADOS.LC,OT:DADOS.OT,M2:DADOS.M2};
+const NOME={LF:"Letras Financeiras",DP:"Depósitos a prazo",LC:"Letras de crédito (LCI, LCA)",OT:"Outros títulos privados",M2:"M2"};
+const COR={LF:PAL[0],DP:PAL[2],LC:PAL[1],OT:PAL[5],TP:PAL[4],M2:PAL[7]};
+const lab=m=>{const [y,mm]=m.split("-");return mm+"/"+y};
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const labL=m=>{const [y,mm]=m.split("-");return MES[+mm-1]+"/"+y};
+/* dados em R$ bilhões → R$ milhões para os formatadores comuns */
+const v=(k,i)=>{if(i<0||i>LAST)return null;if(k==="TP")return ["LF","DP","LC","OT"].reduce((a,s)=>a+SER[s][i],0)*1e3;const x=SER[k][i];return x==null?null:x*1e3};
+const v12=(k,i)=>i<12?null:varPct(v(k,i),v(k,i-12));
+const vm=(k,i)=>varPct(v(k,i),v(k,i-1));
+const shM2=i=>div(v("LF",i),v("M2",i)),shTP=i=>div(v("LF",i),v("TP",i));
+const pp=(x,d=1)=>x==null?"—":fmtDec(x,d)+"%";
+const pa=x=>nf(x,Math.abs(x%1)>1e-9?1:0)+"%";
+const IX=m=>M.indexOf(m);
+const QUICK={todo:[0,LAST],d22:[IX("2022-01"),LAST],m24:[LAST-23,LAST],m12:[LAST-11,LAST]};
+const ST={tab:"geral",de:0,ate:LAST,cmp:"DP",q:"todo"};
+const TABS=[["geral","Visão geral"],["estoque","Estoque e crescimento"],["m2","Títulos privados e M2"],["b3","Régua da B3"],["tabela","Tabela de dados"]];
+const R=()=>{const o=[];for(let i=ST.de;i<=ST.ate;i++)o.push(i);return o};
+const X=()=>R().map(i=>lab(M[i]));
+const ser=(name,f,color,extra)=>({name,color,values:R().map(f),...(extra||{})});
+const cmpKeys=()=>ST.cmp==="T"?["DP","LC","OT"]:[ST.cmp];
+ICON.doc='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>';
+ICON.plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
+
+
+/* barras verticais com valores positivos e negativos */
+function colPN(el,{x,values,fmt=fmtMi,h=230,name="Variação"}){
+ const W=Math.max(320,el.clientWidth||520),H=h,m={l:58,r:12,t:10,b:26};
+ const vals=values.filter(v=>v!=null);const tk=niceTicks(Math.min(0,...vals),Math.max(0,...vals),4);const mn=tk[0],mx=tk[tk.length-1];
+ const Y=v=>m.t+(1-(v-mn)/(mx-mn||1))*(H-m.t-m.b),gw=(W-m.l-m.r)/x.length,bw=Math.max(2,Math.min(34,gw*.7));
+ let s=`<svg viewBox="0 0 ${W} ${H}"><g class="grid">`;tk.forEach(t=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${m.l-6}" y="${Y(t)+3.5}" text-anchor="end">${fmtAx(t)}</text>`});s+="</g>";
+ const every=Math.ceil(x.length/Math.max(2,Math.floor((W-m.l-m.r)/56)));
+ values.forEach((v,i)=>{const cx=m.l+i*gw+gw/2;if(v!=null){const y0=Y(0),y1=Y(v);s+=`<rect x="${cx-bw/2}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" rx="${Math.min(3,bw/3)}" fill="${v<0?"#d85b73":PAL[0]}" data-i="${i}"/>`}
+  if(i%every===0||i===x.length-1&&x.length<=12)s+=`<text class="ax" x="${cx}" y="${H-8}" text-anchor="middle">${esc(x[i])}</text>`});
+ s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9aa8ad"/></svg>`;el.innerHTML=s;
+ el.querySelectorAll("rect[data-i]").forEach(r=>{r.addEventListener("mousemove",e=>{const i=+r.dataset.i;showTip(e,`<b>${esc(x[i])}</b><div class="r"><span>${esc(name)}</span><span>${fmt(values[i])}</span></div>`)});r.addEventListener("mouseleave",hideTip)});
+}
+/* variação anual: dezembro contra dezembro; o último ano usa o último mês do período */
+function anual(){const o=[];const y0=+M[ST.de].slice(0,4),y1=+M[ST.ate].slice(0,4);
+ for(let y=y0;y<=y1;y++){const fim=y===y1?ST.ate:IX(y+"-12");const ini=IX((y-1)+"-12");if(fim<0||ini<0)continue;
+  o.push({l:y===y1&&M[fim].slice(5)!=="12"?y+"*":String(y),v:v("LF",fim)-v("LF",ini),fim,ini})}return o}
+
+function buildLayout(){
+ $("#tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===ST.tab?'on':''}">${t[1]}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ST.tab=b.dataset.t;$("#tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));render()});
+ const opts=M.map((m,i)=>`<option value="${i}">${labL(m)}</option>`).join("");
+ $("#filters").innerHTML=`<label>Período<select id="fQ"><option value="todo">2018 a 2026</option><option value="d22">Desde 2022</option><option value="m24">Últimos 24 meses</option><option value="m12">Últimos 12 meses</option><option value="custom">Personalizado</option></select></label>
+ <label>De<select id="fDe">${opts}</select></label><label>Até<select id="fAte">${opts}</select></label>
+ <label>Comparar com<select id="fCmp"><option value="DP">Depósitos a prazo</option><option value="LC">Letras de crédito (LCI, LCA)</option><option value="OT">Outros títulos privados</option><option value="T">Todos os títulos privados</option></select></label>
+ <button class="btn ghost" id="bLimpa">Limpar filtros</button><button class="btn" id="bXls" title="Baixa os dados do período escolhido em Excel">Exportar Excel</button><button class="btn ghost" id="bPrint" title="Imprime ou salva em PDF a aba aberta">Imprimir</button><div class="banner" id="ban"></div>`;
+ const sync=()=>{$("#fDe").value=ST.de;$("#fAte").value=ST.ate;$("#fQ").value=ST.q;$("#fCmp").value=ST.cmp};sync();
+ $("#fQ").onchange=e=>{ST.q=e.target.value;if(QUICK[ST.q])[ST.de,ST.ate]=QUICK[ST.q];sync();render()};
+ $("#fDe").onchange=e=>{ST.de=+e.target.value;if(ST.de>ST.ate-2)ST.de=Math.max(0,ST.ate-2);ST.q="custom";sync();render()};
+ $("#fAte").onchange=e=>{ST.ate=+e.target.value;if(ST.ate<ST.de+2)ST.ate=Math.min(LAST,ST.de+2);ST.q="custom";sync();render()};
+ $("#fCmp").onchange=e=>{ST.cmp=e.target.value;render()};
+ $("#bLimpa").onclick=()=>{Object.assign(ST,{de:0,ate:LAST,cmp:"DP",q:"todo"});sync();render()};
+ $("#bXls").onclick=exportExcel;$("#bPrint").onclick=()=>window.print();
+ $("#foot").innerHTML=`<b>Fonte:</b> Banco Central do Brasil — SGS / Estatísticas Monetárias e de Crédito. <b>Letras Financeiras:</b> SGS 27806, "Meios de pagamento amplos – Letras financeiras (saldo em final de período) – Novo": LFs emitidas por instituições depositárias e mantidas pelo setor emissor de moeda (empresas, famílias e demais detentores fora das instituições depositárias e dos fundos do M3). <b>Comparações:</b> depósitos a prazo (27805), letras de crédito – LCI, LCA e afins (27807), outros títulos privados (27808) e M2 (27810), em R$ mil convertidos para R$ bilhões. <b>Títulos privados</b> = depósitos a prazo + letras financeiras + letras de crédito + outros títulos privados; o M2 soma a esses o M1 e a poupança. <b>B3:</b> notas de imprensa de jan/2026, fev/2026 e jul/2026; cobrem o estoque total registrado, inclusive LFs com fundos e outras instituições financeiras.<br>
+ <b>Regras:</b> valores em R$ correntes, saldo de fim de mês. Variação anual = dezembro contra dezembro; o ano marcado com * vai até o último mês do período. Painel de estudo, sem caráter de recomendação de investimento. Dados até ${labL(M[LAST])}${DADOS.gerado?" · gerado em "+DADOS.gerado:""}.`;
+}
+
+function render(){
+ const i=ST.ate;
+ $("#refdt").textContent=labL(M[i]).replace(/^./,c=>c.toUpperCase());
+ $("#subsel").textContent="período "+labL(M[ST.de])+" a "+labL(M[ST.ate]);
+ const b=$("#ban");const f=ST.q!=="todo"||ST.cmp!=="DP";b.className="banner"+(f?" sel":"");
+ b.innerHTML=ST.tab==="b3"?"Régua da B3: dados das notas de imprensa da B3; os filtros não se aplicam.":`Exibindo: <b>${labL(M[ST.de])} a ${labL(M[ST.ate])}</b> · comparação com <b>${ST.cmp==="T"?"todos os títulos privados":NOME[ST.cmp].toLowerCase()}</b>`;
+ kpis(i);
+ ({geral:rGeral,estoque:rEstoque,m2:rM2,b3:rB3,tabela:rTabela})[ST.tab](i);
+}
+
+function kpis(i){const c=ST.cmp==="T"?"TP":ST.cmp;
+ renderKPIs($("#kpis"),[
+  {l:"Estoque de LFs",v:fmtMi(v("LF",i)),n:`saldo em ${labL(M[i])}`,icon:"doc"},
+  {l:"Crescimento em 12 meses",v:v12("LF",i)==null?"—":(v12("LF",i)>=0?"+":"")+fmtDec(v12("LF",i),1)+"%",n:`${c==="TP"?"títulos privados":NOME[c].toLowerCase()}: ${fmtVar(v12(c,i))}`,icon:"chart",c:"#36b5aa"},
+  {l:"Acréscimo em 12 meses",v:fmtMi(i>=12?v("LF",i)-v("LF",i-12):null),n:i>=12?`frente a ${labL(M[i-12])}`:"",icon:"plus",c:"#667bd8"},
+  {l:"Variação no mês",v:fmtMi(i>=1?v("LF",i)-v("LF",i-1):null),n:`${fmtVar(vm("LF",i))} sobre ${labL(M[i-1]||M[i])}`,icon:"coin",c:"#c8d400"},
+  {l:"Participação no M2",v:pp(shM2(i)),n:`${fmtPP(i>=12?shM2(i)-shM2(i-12):null)} em 12m`,icon:"pie",c:"#80b918"},
+  {l:"Nos títulos privados",v:pp(shTP(i)),n:`${fmtPP(i>=12?shTP(i)-shTP(i-12):null)} em 12m`,icon:"bank",c:"#d85b73"}]);
+}
+
+function rGeral(i){
+ $("#body").innerHTML=`<div class="grid g3">
+  <div class="col">${card("g1","doc","Estoque de Letras Financeiras","R$ · fim do mês","Saldo das LFs no M2 (SGS 27806).")}${card("g4","pie","Participação das LFs","%","Saldo de LF sobre o M2 e sobre os títulos privados.")}</div>
+  <div class="col">${card("g2","chart","Crescimento em 12 meses","%","LFs contra "+(ST.cmp==="T"?"os demais títulos privados":NOME[ST.cmp].toLowerCase())+".")}${card("g5","bank","Variação anual do estoque","R$","Dezembro contra dezembro.")}</div>
+  <div class="col">${card("g3","list","Destaques de "+labL(M[i]),"","Calculados a partir das séries do SGS.")}${card("g6","pie","Títulos privados no M2 · composição",labL(M[i]),"Participação de cada título no total.")}</div></div>`;
+ lineChart($("#g1 .cb"),{x:X(),fmt:fmtMi,zero:true,series:[ser("Letras Financeiras",j=>v("LF",j),COR.LF,{w:2.5})]});
+ lineChart($("#g2 .cb"),{x:X(),fmt:x=>pp(x,1),afmt:pa,series:[ser("Letras Financeiras",j=>v12("LF",j),COR.LF,{w:2.5}),...cmpKeys().map(k=>ser(NOME[k],j=>v12(k,j),COR[k]))]});
+ lineChart($("#g4 .cb"),{x:X(),fmt:x=>pp(x,1),afmt:pa,series:[ser("% dos títulos privados",shTP,COR.LF),ser("% do M2",shM2,COR.M2,{dash:"5 4"})]});
+ const an=anual();colPN($("#g5 .cb"),{x:an.map(a=>a.l),values:an.map(a=>a.v),name:"Variação anual"});
+ if(an.some(a=>a.l.endsWith("*")))$("#g5 .cb").insertAdjacentHTML("beforeend",`<div class="note">* ${an[an.length-1].l.slice(0,4)}: de dez/${+an[an.length-1].l.slice(0,4)-1} a ${labL(M[ST.ate])}.</div>`);
+ const comp=[["LF","Letras Financeiras"],["DP","Depósitos a prazo"],["LC","Letras de crédito"],["OT","Outros títulos privados"]].map(([k,l])=>({l,v:v(k,i),c:COR[k]}));
+ stack100($("#g6 .cb"),comp);hbars($("#g6 .cb").appendChild(document.createElement("div")),[...comp].sort((a,b)=>b.v-a.v),{fmt:fmtMi,sub:r=>nf(r.v/v("TP",i)*100,1)+"% do total"});
+ const a=an[an.length-1],mx=an.reduce((p,c)=>c.v>p.v?c:p,an[0]||{v:0});
+ $("#g3 .cb").innerHTML=`<ul class="hl">
+  <li>Estoque de LFs em <b>${fmtMi(v("LF",i))}</b>: ${fmtVar(vm("LF",i))} no mês e ${fmtVar(v12("LF",i))} em 12 meses.</li>
+  <li>Em 12 meses, o estoque cresceu <b>${fmtMi(v("LF",i)-v("LF",i-12))}</b>. Depósitos a prazo: ${fmtVar(v12("DP",i))}; letras de crédito: ${fmtVar(v12("LC",i))}.</li>
+  <li>As LFs são <b>${pp(shM2(i))}</b> do M2 e <b>${pp(shTP(i))}</b> dos títulos privados.</li>
+  ${mx?`<li>No período, a maior alta anual foi em <b>${mx.l}</b>: ${fmtMi(mx.v)}.</li>`:""}
+  ${an.some(x=>x.v<0)?`<li>Queda em ${an.filter(x=>x.v<0).map(x=>`<b>${x.l}</b> (${fmtMi(x.v)})`).join(", ")}.</li>`:""}
+  <li>Na régua da B3, que inclui fundos e instituições financeiras, o estoque passou de <b>R$ 1 tri</b> em jun/2026.</li></ul>`;
+}
+
+function rEstoque(i){
+ $("#body").innerHTML=`<div class="grid g2e">
+  <div class="col">${card("e1","chart","Evolução comparada · base 100 = "+labL(M[ST.de]),"índice","Quanto cada título cresceu desde o início do período escolhido.")}${card("e3","coin","Variação mensal do estoque de LFs","R$","Diferença de saldo contra o mês anterior.")}</div>
+  <div class="col">${card("e2","doc","Saldos dos títulos privados","R$ · fim do mês","LFs e o(s) título(s) de comparação.")}${card("e4","list","Crescimento por título — "+labL(M[i]),"%")}</div></div>`;
+ const ks=["LF",...cmpKeys()];
+ lineChart($("#e1 .cb"),{x:X(),fmt:x=>fmtDec(x,1),series:ks.map(k=>ser(NOME[k],j=>v(k,j)/v(k,ST.de)*100,COR[k],k==="LF"?{w:2.5}:{}))});
+ lineChart($("#e2 .cb"),{x:X(),fmt:fmtMi,zero:true,series:ks.map(k=>ser(NOME[k],j=>v(k,j),COR[k],k==="LF"?{w:2.5}:{}))});
+ const mm=R().map(j=>j>0?v("LF",j)-v("LF",j-1):null);
+ colPN($("#e3 .cb"),{x:X(),values:mm,name:"Variação mensal"});
+ const neg=R().filter(j=>j>0&&v("LF",j)<v("LF",j-1)).length;
+ $("#e3 .cb").insertAdjacentHTML("beforeend",`<div class="note">${neg} de ${R().length} meses com queda no estoque (barras em vermelho).</div>`);
+ table($("#e4 .cb"),{rows:["LF","DP","LC","OT","TP","M2"].map(k=>({n:k==="TP"?"Títulos privados (total)":NOME[k],a:v(k,i),m:vm(k,i),y:v12(k,i),p:varPct(v(k,i),v(k,ST.de))})),
+  cols:[{h:"Título",v:o=>o.n},{h:"Saldo",v:o=>o.a,f:fmtMi},{h:"Δ mês",v:o=>o.m,f:x=>fmtVar(x)},{h:"Δ 12m",v:o=>o.y,f:x=>fmtVar(x)},{h:"Δ no período",v:o=>o.p,f:x=>fmtVar(x)}]});
+}
+
+function rM2(i){
+ $("#body").innerHTML=`<div class="grid g2e">
+  <div class="col">${card("m1","pie","Composição dos títulos privados ao longo do tempo","% do total","Participação de cada título no total de títulos privados.")}${card("m3","pie","Composição em "+labL(M[i]),"R$")}</div>
+  <div class="col">${card("m2","chart","Participação das LFs no M2","%","Saldo de LF sobre o M2.")}${card("m4","list","Quadro do M2 — "+labL(M[i]),"R$")}</div></div>`;
+ lineChart($("#m1 .cb"),{x:X(),fmt:x=>pp(x,1),afmt:pa,series:["LF","DP","LC","OT"].map(k=>ser(NOME[k],j=>div(v(k,j),v("TP",j)),COR[k],k==="LF"?{w:2.5}:{}))});
+ lineChart($("#m2 .cb"),{x:X(),fmt:x=>pp(x,2),afmt:pa,series:[ser("LF / M2",shM2,COR.LF,{w:2.5})]});
+ const comp=["LF","DP","LC","OT"].map(k=>({l:NOME[k],v:v(k,i),c:COR[k]}));
+ stack100($("#m3 .cb"),comp);hbars($("#m3 .cb").appendChild(document.createElement("div")),[...comp].sort((a,b)=>b.v-a.v),{fmt:fmtMi});
+ const m2=v("M2",i),tp=v("TP",i);
+ table($("#m4 .cb"),{rows:[["M2","M2"],["TP","Títulos privados"],["DP","  Depósitos a prazo"],["LC","  Letras de crédito"],["LF","  Letras Financeiras"],["OT","  Outros títulos privados"]].map(([k,n])=>({n,a:v(k,i),s:div(v(k,i),m2),t:k==="M2"?null:div(v(k,i),tp),y:v12(k,i)})).concat([{n:"M1 + poupança (M2 − títulos privados)",a:m2-tp,s:div(m2-tp,m2),t:null,y:i>=12?varPct(m2-tp,v("M2",i-12)-v("TP",i-12)):null}]),
+  cols:[{h:"Componente",v:o=>o.n},{h:"Saldo",v:o=>o.a,f:fmtMi},{h:"% do M2",v:o=>o.s,f:x=>pp(x)},{h:"% títulos priv.",v:o=>o.t,f:x=>pp(x)},{h:"Δ 12m",v:o=>o.y,f:x=>fmtVar(x)}]});
+}
+
+function rB3(i){
+ $("#body").innerHTML=`<div class="grid g2e">
+  <div class="col">${card("b1","bank","Outra régua: estoque registrado na B3","","A B3 mede todas as LFs registradas, inclusive as que estão com fundos e outras instituições financeiras. Por isso o número é maior que o do M2.")}</div>
+  <div class="col">${card("b2","list","Por que os números são diferentes","")}</div></div>`;
+ $("#b1 .cb").innerHTML=`<div class="mini">
+  <div class="mc"><div class="l">B3 · dez/2025</div><div class="v">R$ 976,8 bi</div><div class="s">alta de 24% no ano</div></div>
+  <div class="mc"><div class="l">B3 · jun/2026</div><div class="v">R$ 1 tri</div><div class="s">alta de 19% em 12 meses</div></div>
+  <div class="mc"><div class="l">Índice ILFS1 B3</div><div class="v">fev/2026</div><div class="s">LFs sênior e subordinadas de bancos do segmento S1</div></div></div>
+  <div class="mini" style="margin-top:8px">
+  <div class="mc"><div class="l">M2 · dez/2025</div><div class="v">${fmtMi(v("LF",IX("2025-12")))}</div><div class="s">SGS 27806</div></div>
+  <div class="mc"><div class="l">M2 · jun/2026</div><div class="v">${fmtMi(v("LF",IX("2026-06")))}</div><div class="s">${fmtVar(v12("LF",IX("2026-06")))} em 12 meses</div></div>
+  <div class="mc"><div class="l">M2 · ${labL(M[LAST])}</div><div class="v">${fmtMi(v("LF",LAST))}</div><div class="s">último dado do SGS</div></div></div>
+  <div class="note">Fonte da régua B3: notas de imprensa de jan/2026, fev/2026 e jul/2026.</div>`;
+ $("#b2 .cb").innerHTML=`<ul class="hl">
+  <li><b>M2 (SGS 27806):</b> só as LFs mantidas pelo setor emissor de moeda (empresas, famílias e demais detentores fora das instituições depositárias e dos fundos do M3).</li>
+  <li><b>B3:</b> todo o estoque registrado, inclusive LFs na carteira de fundos e de outras instituições financeiras.</li>
+  <li>Em jun/2026, a diferença entre as duas réguas era de cerca de <b>${fmtMi(1e6-v("LF",IX("2026-06")))}</b>, que estão com fundos e instituições financeiras.</li>
+  <li>Para acompanhar a tendência mês a mês, use a série do M2; para o tamanho total do mercado, use a régua da B3.</li></ul>`;
+}
+
+function rTabela(i){
+ $("#body").innerHTML=card("t1","list","Tabela de dados · "+labL(M[ST.de])+" a "+labL(M[ST.ate]),"R$ · fim do mês","Clique no cabeçalho para ordenar. Use Exportar Excel para baixar os dados do período.");
+ table($("#t1 .cb"),{sortIdx:0,desc:true,rows:R().map(j=>({j,m:labL(M[j]),lf:v("LF",j),d:j>0?v("LF",j)-v("LF",j-1):null,y:v12("LF",j),dp:v("DP",j),lc:v("LC",j),ot:v("OT",j),m2:v("M2",j),s:shM2(j),t:shTP(j)})),
+  cols:[{h:"Mês",v:o=>o.m,sv:o=>o.j},{h:"Letras Financeiras",v:o=>o.lf,f:fmtMi},{h:"Δ mês",v:o=>o.d,f:fmtMi},{h:"Δ 12m",v:o=>o.y,f:x=>fmtVar(x)},{h:"Depósitos a prazo",v:o=>o.dp,f:fmtMi},{h:"Letras de crédito",v:o=>o.lc,f:fmtMi},{h:"Outros títulos",v:o=>o.ot,f:fmtMi},{h:"M2",v:o=>o.m2,f:fmtMi},{h:"LF / M2",v:o=>o.s,f:x=>pp(x,2)},{h:"LF / títulos priv.",v:o=>o.t,f:x=>pp(x,1)}]});
+ $("#t1 .tw").style.maxHeight="560px";
+}
+
+function exportExcel(){
+ const T=(v,s)=>({v,s}),bi=x=>x==null?null:Math.round(x/1e3*1000)/1000,pc=x=>x==null||!isFinite(x)?null:Math.round(x*100)/100;
+ const head=["Mês","Letras Financeiras (R$ bi)","Variação no mês (R$ bi)","Variação em 12 meses (%)","Depósitos a prazo (R$ bi)","Letras de crédito (R$ bi)","Outros títulos privados (R$ bi)","Títulos privados (R$ bi)","M2 (R$ bi)","LF / M2 (%)","LF / títulos privados (%)"];
+ const par=[["Período",labL(M[ST.de])+" a "+labL(M[ST.ate])],["Comparação",ST.cmp==="T"?"Todos os títulos privados":NOME[ST.cmp]],["Fonte","BCB – SGS 27806 (LF), 27805, 27807, 27808 e 27810"],["Unidade","R$ bilhões, saldo de fim de mês"],["Gerado em",new Date().toLocaleDateString("pt-BR")]];
+ const L=[[T("Letras Financeiras — SFN",1),...Array(10).fill(T("",1))],[]];par.forEach(p=>L.push([T(p[0],3),T(p[1],3)]));L.push([]);const hr=L.length;L.push(head.map(h=>T(h,2)));
+ R().forEach(j=>L.push([labL(M[j]),T(bi(v("LF",j)),5),T(j>0?bi(v("LF",j)-v("LF",j-1)):null,5),T(pc(v12("LF",j)),5),T(bi(v("DP",j)),5),T(bi(v("LC",j)),5),T(bi(v("OT",j)),5),T(bi(v("TP",j)),5),T(bi(v("M2",j)),5),T(pc(shM2(j)),5),T(pc(shTP(j)),5)]));
+ const an=anual(),A=[[T("Variação anual do estoque de LFs",1),T("",1),T("",1),T("",1)],[],[T("Ano",2),T("Início (R$ bi)",2),T("Fim (R$ bi)",2),T("Variação (R$ bi)",2)]];
+ an.forEach(a=>A.push([a.l,T(bi(v("LF",a.ini)),5),T(bi(v("LF",a.fim)),5),T(bi(a.v),5)]));A.push([]);A.push(["* ano em curso: de dezembro do ano anterior até "+labL(M[ST.ate])]);
+ const blob=XW.book([{nome:"Dados mensais",linhas:L,larguras:[12,16,15,15,16,16,17,16,14,12,14],congelar:hr+1,mesclar:["A1:K1"],altura:{[hr]:32}},{nome:"Variação anual",linhas:A,larguras:[10,16,16,17],congelar:3,mesclar:["A1:D1"]}]);
+ XW.baixar(blob,`Letras_Financeiras_${M[ST.de]}_a_${M[ST.ate]}.xlsx`);
+}
+{const st=document.createElement("style");st.textContent="@media print{.wrap{zoom:.54!important}.tabs{display:none}}";document.head.appendChild(st)}
+window.render=render;buildLayout();render();
+</script>
+</body></html>
